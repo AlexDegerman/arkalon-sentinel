@@ -35,8 +35,7 @@ function prepare(raw: unknown): unknown {
   return body
 }
 
-function buildSchema() {
-  const allowed = getAllowedApps()
+function buildSchema(allowed: string[]) {
   return z.object({
     appSlug: z
       .string()
@@ -55,7 +54,20 @@ function buildSchema() {
   })
 }
 
+type IngestSchema = ReturnType<typeof buildSchema>
+
+// One entry, rebuilt only when ALLOWED_APPS changes
+let cached: { key: string; schema: IngestSchema } | null = null
+
+function getSchema(): IngestSchema {
+  const allowed = getAllowedApps()
+  const key = allowed.join(',')
+  if (!cached || cached.key !== key)
+    cached = { key, schema: buildSchema(allowed) }
+  return cached.schema
+}
+
 export function parseIngestPayload(raw: unknown): IngestPayload | null {
-  const result = buildSchema().safeParse(prepare(raw))
+  const result = getSchema().safeParse(prepare(raw))
   return result.success ? result.data : null
 }
