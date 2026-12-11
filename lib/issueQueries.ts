@@ -93,7 +93,8 @@ export function parseListParams(
       .catch(undefined),
     page: z.coerce.number().int().min(1).max(MAX_PAGE).catch(1)
   })
-  return schema.parse(raw)
+  const { status, app, page } = schema.parse(raw)
+  return { status, app, page }
 }
 
 export function listHref(params: ListParams): string {

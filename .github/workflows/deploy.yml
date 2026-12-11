@@ -31,7 +31,7 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          source: 'app,components,constants,lib,public,scripts,types,.dockerignore,compose.yml,Dockerfile,eslint.config.mjs,next.config.ts,package.json,package-lock.json,postcss.config.mjs,proxy.ts,tsconfig.json'
+          source: 'app,components,constants,lib,public,scripts,types,.dockerignore,compose.yml,Dockerfile,eslint.config.mjs,next.config.ts,package.json,package-lock.json,proxy.ts,tsconfig.json'
           target: /opt/arkalon/arkalon-sentinel
           rm: false
 

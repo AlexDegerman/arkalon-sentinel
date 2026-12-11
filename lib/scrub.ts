@@ -54,7 +54,7 @@ export function scrubText(text: string, secrets: string[] = []): string {
 }
 
 export function scrubUrl(url: string, secrets: string[] = []): string {
-  return scrubText(url.replace(/[?#].*$/s, ''), secrets)
+  return scrubText(url.replace(/[?#][\s\S]*$/, ''), secrets)
 }
 
 // Values under sensitive context keys are masked wherever they appear in the text

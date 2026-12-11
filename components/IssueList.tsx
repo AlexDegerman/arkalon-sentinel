@@ -87,10 +87,10 @@ export function IssueList({ items, hasNext, hasAny, params }: Props) {
                     </Link>
                   </td>
                   <td className="truncate px-3 py-2">{item.appSlug}</td>
-                  <td className="px-3 py-2 font-mono text-[13px]">
+                  <td className="px-3 py-2 font-mono text-code">
                     {item.eventCount}
                   </td>
-                  <td className="px-3 py-2 font-mono text-[13px]">
+                  <td className="px-3 py-2 font-mono text-code">
                     {formatLastSeen(item.lastSeen)}
                   </td>
                 </tr>
@@ -110,7 +110,7 @@ export function IssueList({ items, hasNext, hasAny, params }: Props) {
                       {formatLastSeen(item.lastSeen)}
                     </span>
                   </div>
-                  <p className="mt-2 line-clamp-2 wrap-break-word font-mono text-[13px]">
+                  <p className="mt-2 line-clamp-2 wrap-break-word font-mono text-code">
                     {item.title}
                   </p>
                   <p className="mt-2 flex gap-4 text-xs text-text-muted">
