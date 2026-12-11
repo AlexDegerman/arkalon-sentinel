@@ -3,9 +3,12 @@ import type { IssueDetail } from '@/lib/issueQueries'
 import { scrubText } from '@/lib/scrub'
 import type { EventSource } from '@/types/issue'
 
-const QUESTIONS: Record<EventSource, (appName: string) => string> = {
-  app: (appName) =>
-    `This error was thrown in the ${appName} code. Explain the likely root cause from the message and stack, point to where in the code I should look, and suggest a fix.`,
+const QUESTIONS: Record<
+  EventSource,
+  (appName: string, hasStack: boolean) => string
+> = {
+  app: (appName, hasStack) =>
+    `This error was thrown in the ${appName} code. Explain the likely root cause from the ${hasStack ? 'message and stack' : 'message'}, point to where in the code I should look, and suggest a fix.`,
   logwatch: (appName) =>
     `This was detected by a host log watcher reading Docker output and events for ${appName}, not thrown directly by app code. Explain what likely caused it, whether it is a real problem or harmless noise, and how to fix or prevent it.`,
   ops: (appName) =>
@@ -31,7 +34,11 @@ export function buildIssueReport(issue: IssueDetail): string {
   lines.push('', 'App context:', `${app.name}: ${app.context}`)
   lines.push('', 'Latest message:', issue.message)
   if (issue.stack) lines.push('', 'Stack:', issue.stack)
-  lines.push('', 'Question:', QUESTIONS[issue.source](app.name))
+  lines.push(
+    '',
+    'Question:',
+    QUESTIONS[issue.source](app.name, issue.stack !== null)
+  )
   // Second pass, so rows stored before a newer scrub pattern are covered too
   return scrubText(lines.join('\n'))
 }
