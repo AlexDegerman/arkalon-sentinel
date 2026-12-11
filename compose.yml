@@ -1,0 +1,23 @@
+services:
+  arkalon-sentinel:
+    image: arkalon-sentinel:${DEPLOY_SHA:-latest}
+    container_name: arkalon-sentinel
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:3010:3000"
+    networks:
+      - proxy-net
+      - db-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  proxy-net:
+    external: true
+  db-net:
+    external: true
