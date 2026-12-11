@@ -6,6 +6,10 @@ on:
     paths-ignore:
       - '**.md'
 
+concurrency:
+  group: sentinel-production-deploy
+  cancel-in-progress: false
+
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
@@ -16,6 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Get short SHA
+        id: sha
+        run: echo "short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+
+      # Only project files are sent, so the server-managed .env is never touched
       - name: Sync source to the VPS
         uses: appleboy/scp-action@v1
         with:
@@ -32,20 +41,25 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          script_stop: true
           command_timeout: 20m
           script: |
+            set -euo pipefail
             cd /opt/arkalon/arkalon-sentinel
             chmod +x scripts/report-failure.sh
-            export DEPLOY_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
-            docker build -t arkalon-sentinel:$DEPLOY_SHA .
+            export DEPLOY_SHA="${{ steps.sha.outputs.short }}"
+
+            docker build -t "arkalon-sentinel:${DEPLOY_SHA}" -t "arkalon-sentinel:latest" .
             docker compose up -d --force-recreate
+
             for i in $(seq 1 15); do
               if curl -fsS http://127.0.0.1:3010/api/health > /dev/null; then
-                echo "healthy"
+                echo "Healthy after probe ${i}"
+                docker image prune -f
                 exit 0
               fi
               sleep 2
             done
+
+            echo "Health probe failed"
             docker logs --tail 50 arkalon-sentinel
             exit 1
