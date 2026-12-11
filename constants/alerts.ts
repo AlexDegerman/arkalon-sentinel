@@ -1,1 +1,9 @@
 export const COOLDOWN_LADDER_HOURS = [1, 4, 12, 24]
+export const ALERT_MAX_STEP = COOLDOWN_LADDER_HOURS.length - 1
+export const ALERT_COLOR_ERROR = 0xff3b5c
+export const ALERT_COLOR_WARNING = 0xf0ad4e
+export const DISCORD_TIMEOUT_MS = 8000
+export const DISCORD_TITLE_MAX = 256
+export const DISCORD_DESCRIPTION_MAX = 2000
+export const DISCORD_FIELD_VALUE_MAX = 1024
+export const DISCORD_MAX_FIELDS = 10
