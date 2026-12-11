@@ -1,4 +1,5 @@
 import { FIELD_LIMITS, MAX_BODY_BYTES } from '@/constants/limits'
+import { claimAlert, dispatchAlert } from '@/lib/alert'
 import { buildTitle, fingerprint } from '@/lib/fingerprint'
 import { parseIngestPayload } from '@/lib/ingestSchema'
 import { upsertIssue } from '@/lib/issues'
@@ -82,11 +83,22 @@ export async function POST(request: Request): Promise<Response> {
       releaseSha: payload.releaseSha || null
     })
 
+    let alertSent = false
+    try {
+      const claimed = await claimAlert(issue.id)
+      if (claimed) {
+        alertSent = true
+        void dispatchAlert(claimed)
+      }
+    } catch (err) {
+      console.error('alert claim failed', err)
+    }
+
     const body: IngestResponseBody = {
       success: true,
       issueId: issue.id,
       createdIssue: issue.created,
-      alertSent: false
+      alertSent
     }
     return Response.json(body)
   } catch (err) {
