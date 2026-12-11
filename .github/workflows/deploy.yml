@@ -1,0 +1,51 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Sync source to the VPS
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: 'app,components,constants,lib,public,scripts,types,.dockerignore,compose.yml,Dockerfile,eslint.config.mjs,next.config.ts,package.json,package-lock.json,postcss.config.mjs,proxy.ts,tsconfig.json'
+          target: /opt/arkalon/arkalon-sentinel
+          rm: false
+
+      - name: Build, recreate and probe
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script_stop: true
+          command_timeout: 20m
+          script: |
+            cd /opt/arkalon/arkalon-sentinel
+            chmod +x scripts/report-failure.sh
+            export DEPLOY_SHA=$(echo "${{ github.sha }}" | cut -c1-7)
+            docker build -t arkalon-sentinel:$DEPLOY_SHA .
+            docker compose up -d --force-recreate
+            for i in $(seq 1 15); do
+              if curl -fsS http://127.0.0.1:3010/api/health > /dev/null; then
+                echo "healthy"
+                exit 0
+              fi
+              sleep 2
+            done
+            docker logs --tail 50 arkalon-sentinel
+            exit 1
