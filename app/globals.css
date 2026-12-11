@@ -15,8 +15,8 @@
   --color-status-warning: #f0ad4e;
   --color-status-ready: #E67E22;
   --color-accent-sentinel: #E67E22;
-  --font-sans: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
   --text-code: 13px;
 }
 
