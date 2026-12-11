@@ -1,5 +1,6 @@
 import {
   INGEST_RATE_LIMIT_PER_MINUTE,
+  LOGIN_FAILURE_LIMIT_PER_MINUTE,
   RATE_SWEEP_EVERY,
   RATE_WINDOW_MS
 } from '@/constants/limits'
@@ -37,4 +38,29 @@ export function allowIngest(appSlug: string): boolean {
 
   current.count += 1
   return current.count <= INGEST_RATE_LIMIT_PER_MINUTE
+}
+
+type LoginWindow = { start: number; failures: number }
+
+const globalForLogin = globalThis as unknown as {
+  sentinelLoginWindow?: LoginWindow
+}
+
+// One counter, replaced when its minute ends
+function currentLoginWindow(now: number): LoginWindow {
+  const existing = globalForLogin.sentinelLoginWindow
+  if (existing && now - existing.start < RATE_WINDOW_MS) return existing
+  const fresh = { start: now, failures: 0 }
+  globalForLogin.sentinelLoginWindow = fresh
+  return fresh
+}
+
+export function isLoginBlocked(): boolean {
+  return (
+    currentLoginWindow(Date.now()).failures >= LOGIN_FAILURE_LIMIT_PER_MINUTE
+  )
+}
+
+export function recordLoginFailure(): void {
+  currentLoginWindow(Date.now()).failures += 1
 }
