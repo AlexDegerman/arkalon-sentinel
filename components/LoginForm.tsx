@@ -9,12 +9,19 @@ const MESSAGES: Record<LoginError, string> = {
   rate: 'Too many attempts, wait a minute'
 }
 
-export function LoginForm({ error }: { error: LoginError | null }) {
+export function LoginForm({
+  error,
+  next
+}: {
+  error: LoginError | null
+  next: string
+}) {
   return (
     <form
       action={login}
       className="flex flex-col gap-4 rounded-lg border border-border-default bg-surface-panel p-6"
     >
+      <input type="hidden" name="next" value={next} />
       <div className="text-center">
         <h1 className="text-xl font-bold text-accent-sentinel">
           ARKALON SENTINEL

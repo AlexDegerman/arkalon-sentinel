@@ -15,13 +15,20 @@ import { safeEqual } from '@/lib/secret'
 
 const keySchema = z.string().min(1).max(256)
 
+function loginPath(error: 'invalid' | 'rate', next: string): string {
+  const query = new URLSearchParams({ error })
+  if (next !== '/') query.set('next', next)
+  return `/login?${query}`
+}
+
 export async function login(formData: FormData): Promise<void> {
-  if (isLoginBlocked()) redirect('/login?error=rate')
+  const next = safeNextPath(formData.get('next'))
+  if (isLoginBlocked()) redirect(loginPath('rate', next))
 
   const parsed = keySchema.safeParse(formData.get('key'))
   if (!parsed.success || !safeEqual(parsed.data, getAdminKey())) {
     recordLoginFailure()
-    redirect('/login?error=invalid')
+    redirect(loginPath('invalid', next))
   }
 
   const store = await cookies()
@@ -32,7 +39,7 @@ export async function login(formData: FormData): Promise<void> {
     path: '/',
     maxAge: ADMIN_COOKIE_MAX_AGE_SECONDS
   })
-  redirect('/')
+  redirect(next)
 }
 
 export async function logout(): Promise<void> {
