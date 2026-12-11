@@ -18,7 +18,8 @@ const EVENT_TARGETS = {
 }
 const ERROR_RE =
   /(error|fatal|unhandled|uncaught|exception|ECONNREFUSED|ETIMEDOUT|ENOMEM|out of memory)/i
-const IGNORE_RE = /(\b0 errors?\b|\bno errors?\b|ResizeObserver)/i
+const IGNORE_RE =
+  /(\b0 errors?\b|\bno errors?\b|ResizeObserver|Error response from daemon|Cannot connect to the Docker daemon)/i
 
 let windowStart = Date.now()
 let sentInWindow = 0
