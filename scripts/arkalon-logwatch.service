@@ -1,0 +1,14 @@
+[Unit]
+Description=Arkalon log watcher
+After=docker.service
+Requires=docker.service
+
+[Service]
+User=arkalon
+EnvironmentFile=/opt/arkalon/arkalon-sentinel/logwatch.env
+ExecStart=/usr/bin/node /opt/arkalon/arkalon-sentinel/scripts/log-watcher.mjs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
