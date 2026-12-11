@@ -3,6 +3,8 @@ import { LevelBadge } from '@/components/LevelBadge'
 import { StatusPill } from '@/components/StatusPill'
 import type { IssueDetail } from '@/lib/issueQueries'
 import type { IssueStatus } from '@/types/issue'
+import { CopyIssueButton } from './CopyIssueButton'
+import { buildIssueReport } from '@/lib/issueReport'
 
 const PANEL = 'rounded border border-border-default bg-surface-panel p-4'
 const LABEL = 'text-xs font-semibold uppercase text-text-muted'
@@ -81,6 +83,7 @@ export function IssueDetailView({ issue }: { issue: IssueDetail }) {
           ) : (
             <StatusForm id={issue.id} status="unresolved" label="Reopen" />
           )}
+          <CopyIssueButton report={buildIssueReport(issue)} />
         </div>
       </section>
 
