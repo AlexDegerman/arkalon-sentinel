@@ -12,6 +12,17 @@ function formatUtc(iso: string): string {
   return `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`
 }
 
+function alertState(issue: IssueDetail): string {
+  if (issue.status === 'ignored') return 'muted while ignored'
+  if (issue.status === 'resolved')
+    return 'next occurrence reopens and alerts as new'
+  if (issue.alertCooldownUntil === null) return 'next occurrence alerts'
+  if (Date.parse(issue.alertCooldownUntil) <= Date.now()) {
+    return `step ${issue.alertStep}, next occurrence alerts`
+  }
+  return `step ${issue.alertStep}, next alert allowed after ${formatUtc(issue.alertCooldownUntil)}`
+}
+
 function StatusForm({
   id,
   status,
@@ -45,9 +56,7 @@ function Field({ label, value }: { label: string; value: string }) {
 }
 
 export function IssueDetailView({ issue }: { issue: IssueDetail }) {
-  const alerts = issue.alertCooldownUntil
-    ? `step ${issue.alertStep}, next alert allowed after ${formatUtc(issue.alertCooldownUntil)}`
-    : 'none sent yet'
+  const alerts = alertState(issue)
 
   return (
     <div className="flex flex-col gap-4">

@@ -21,6 +21,7 @@ export default async function HomePage({
     <>
       <Header />
       <main className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-6 sm:px-6">
+        <h1 className="sr-only">Issues</h1>
         <IssueFilters counts={counts} apps={getAllowedApps()} params={params} />
         <IssueList
           items={items}

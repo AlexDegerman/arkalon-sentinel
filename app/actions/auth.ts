@@ -7,7 +7,8 @@ import { ADMIN_COOKIE_MAX_AGE_SECONDS } from '@/constants/limits'
 import {
   ADMIN_COOKIE,
   expectedCookieValue,
-  requireAdmin
+  requireAdmin,
+  safeNextPath
 } from '@/lib/adminAuth'
 import { getAdminKey } from '@/lib/env'
 import { isLoginBlocked, recordLoginFailure } from '@/lib/rateLimit'

@@ -5,11 +5,10 @@ import { ADMIN_COOKIE, isValidCookieValue } from '@/lib/adminAuth'
 export function proxy(request: NextRequest) {
   if (isValidCookieValue(request.cookies.get(ADMIN_COOKIE)?.value))
     return NextResponse.next()
-  // Relative Location so the redirect never carries the container host
-  return new NextResponse(null, {
-    status: 307,
-    headers: { location: '/login' }
-  })
+  const target = `${request.nextUrl.pathname}${request.nextUrl.search}`
+  const url = new URL('/login', request.url)
+  if (target !== '/') url.searchParams.set('next', target)
+  return NextResponse.redirect(url)
 }
 
 export const config = {
