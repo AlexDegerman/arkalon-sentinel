@@ -6,7 +6,7 @@ import type { IssueStatus } from '@/types/issue'
 
 const PANEL = 'rounded border border-border-default bg-surface-panel p-4'
 const LABEL = 'text-xs font-semibold uppercase text-text-muted'
-const VALUE = 'font-mono text-[13px] wrap-break-word'
+const VALUE = 'font-mono text-code wrap-break-word'
 
 function formatUtc(iso: string): string {
   return `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`
@@ -89,7 +89,7 @@ export function IssueDetailView({ issue }: { issue: IssueDetail }) {
 
       <section className={PANEL}>
         <h2 className={LABEL}>Latest message</h2>
-        <p className="mt-2 whitespace-pre-wrap font-mono text-[13px] wrap-break-word">
+        <p className="mt-2 whitespace-pre-wrap font-mono text-code wrap-break-word">
           {issue.message}
         </p>
         <dl className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -106,7 +106,7 @@ export function IssueDetailView({ issue }: { issue: IssueDetail }) {
       {issue.stack ? (
         <section className={PANEL}>
           <h2 className={LABEL}>Stack</h2>
-          <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap font-mono text-[13px] wrap-break-word">
+          <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap font-mono text-code wrap-break-word">
             {issue.stack}
           </pre>
         </section>

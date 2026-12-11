@@ -81,7 +81,7 @@ export function IssueList({ items, hasNext, hasAny, params }: Props) {
                   <td className="px-3 py-2">
                     <Link
                       href={`/issues/${item.id}`}
-                      className="block truncate font-mono text-[13px] hover:text-accent-sentinel"
+                      className="block truncate font-mono text-code hover:text-accent-sentinel"
                     >
                       {item.title}
                     </Link>

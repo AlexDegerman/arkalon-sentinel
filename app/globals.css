@@ -17,6 +17,7 @@
   --color-accent-sentinel: #E67E22;
   --font-sans: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --text-code: 13px;
 }
 
 @layer base {

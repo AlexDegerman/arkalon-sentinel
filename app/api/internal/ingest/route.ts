@@ -55,7 +55,9 @@ export async function POST(request: Request): Promise<Response> {
     const stack = payload.stack
       ? clip(scrubText(payload.stack, secrets), FIELD_LIMITS.stack)
       : ''
-    const url = payload.url ? clip(scrubUrl(payload.url), FIELD_LIMITS.url) : ''
+    const url = payload.url
+      ? clip(scrubUrl(payload.url, secrets), FIELD_LIMITS.url)
+      : ''
     const name = payload.name
       ? clip(scrubText(payload.name, secrets), FIELD_LIMITS.name)
       : ''
