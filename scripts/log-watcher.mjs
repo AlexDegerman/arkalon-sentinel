@@ -8,6 +8,7 @@ const LOG_TARGETS = {
   'arkalon-daily': 'daily',
   'arkalon-labs': 'labs',
   'arkalon-nexus': 'nexus',
+  'arkalon-engine': 'engine',
   'rps-league-frontend': 'rps',
   'rps-league-backend': 'rps'
 }

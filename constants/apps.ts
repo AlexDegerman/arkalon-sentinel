@@ -8,6 +8,10 @@ export const APP_CONTEXTS: Record<string, AppContext> = {
     name: 'Arkalon Network',
     context: `Central identity hub and API for the ecosystem. Next.js 16 App Router, React 19, TypeScript, Server Actions and route handlers, PostgreSQL 17 through pg, Gemini-based AI assistant. ${HOSTING}`
   },
+  engine: {
+    name: 'Arkalon Engine Demo',
+    context: `Public showcase of the Arkalon Engine, a reusable 2.5D game runtime on PixiJS v8. Next.js 16 App Router standalone app, React 19, TypeScript. The page runs a client-side swarm survival demo; the only server code is a health route. No database, identity or Server Actions. ${HOSTING}`
+  },
   rps: {
     name: 'RPS League',
     context: `Live prediction game with a 5-second match loop. Two containers: a Next.js 16 frontend and an Express 5 backend (TypeScript, ESM) streaming live events over SSE. PostgreSQL 17 through pg, BigInt economy. ${HOSTING}`
